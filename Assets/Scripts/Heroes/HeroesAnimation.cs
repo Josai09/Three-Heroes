@@ -64,7 +64,28 @@ public class HeroesAnimation : MonoBehaviour
 
     }
 
-    public void FlipTrue(){
+    public void AttackOnce()
+    {
+
+        _childrenanimator.SetTrigger("Once");
+    }
+    
+    public void AutoAttack()
+    {
+
+        _childrenanimator.SetBool("Autoattack", true);
+
+
+    }
+
+    public void AutoAttackCancel()
+    {
+        _childrenanimator.SetBool("Autoattack", false);
+        
+    }
+
+    public void FlipTrue()
+    {
 
         _spriteRenderer.flipX = true;
 

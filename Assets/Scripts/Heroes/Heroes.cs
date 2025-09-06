@@ -13,6 +13,8 @@ public class Heroes : MonoBehaviour
 
     int selectedheroindex;
 
+    bool[] autoattackstatarray;
+
     [SerializeField]
     private InputActionReference movement,attack,spread;
     [SerializeField]
@@ -51,7 +53,10 @@ public class Heroes : MonoBehaviour
 
         //_heroesanimation = GetComponentInChildren<HeroesAnimation>();
 
-        if(_rigidbodyheroesindex != null){
+        autoattackstatarray = new bool[heroes.Length];
+
+        if (_rigidbodyheroesindex != null)
+        {
 
             Debug.Log("Rigidbodyheroes found");
 
@@ -234,25 +239,59 @@ public class Heroes : MonoBehaviour
 
     }
 
-    private void IndividualSkillHeroes(int currentheroesindex){
+    private void IndividualSkillHeroes(int currentheroesindex)
+    {
 
         HeroesAnimation heroanimationselected = heroes[currentheroesindex].GetComponentInChildren<HeroesAnimation>();
 
-        if(Input.GetKeyDown(KeyCode.J) == true){
+        //float distancetoboss = Vector3.Distance(_boss.transform.position, this.transform.position);
 
-            Debug.Log(heroes[currentheroesindex] + " Skill J Activated");
+        //Debug.Log("Distance to boss " + distancetoboss);
 
-            heroanimationselected.SkillJ();
+        if (Input.GetKeyDown(KeyCode.J) == true && autoattackstatarray[currentheroesindex] == false)
+        {
+
+            //Debug.Log(heroes[currentheroesindex] + " Skill J Activated");
+
+            autoattackstatarray[currentheroesindex] = true;
+
+            //heroanimationselected.SkillJ();
+
+            heroanimationselected.AttackOnce();
+
+            heroanimationselected.AutoAttack();
 
         }
 
-        else if(Input.GetKeyDown(KeyCode.K) == true){
+        else if (Input.GetKeyDown(KeyCode.J) == true && autoattackstatarray[currentheroesindex] == true)
+        {
 
-            Debug.Log(heroes[currentheroesindex] + " Skill K Activated");
 
-            heroanimationselected.SkillK();
+            //Debug.Log(heroes[currentheroesindex] + " Skill K Activated");
+
+            autoattackstatarray[currentheroesindex] = false;
+
+            //heroanimationselected.SkillK();
+
+            heroanimationselected.AutoAttackCancel();
 
         }
+
+
+        ////try auto attack based on distance
+        /*if (distancetoboss < 1)
+        {
+            Debug.Log(heroes[currentheroesindex] + "Autoattack");
+
+            heroanimationselected.AutoAttack();
+        }
+
+        else if (distancetoboss > 1)
+        {
+
+            heroanimationselected.AutoAttackCancel();
+
+        }*/
 
     }
 
