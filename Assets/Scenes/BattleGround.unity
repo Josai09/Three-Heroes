@@ -4804,6 +4804,7 @@ GameObject:
   - component: {fileID: 686287349}
   - component: {fileID: 686287350}
   - component: {fileID: 686287351}
+  - component: {fileID: 686287352}
   m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
@@ -4912,6 +4913,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 241f8ea8f4f7b4d3b808e3f5d3d4163d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &686287352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686287347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6659c287584c404198ea8854b80bc61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 600540462218474890, guid: f88da078b18d7471bb742a3b8af03abd, type: 3}
+  xOffset: 2
 --- !u!1 &708985530
 GameObject:
   m_ObjectHideFlags: 0

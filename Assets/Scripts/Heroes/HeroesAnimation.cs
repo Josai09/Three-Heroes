@@ -9,6 +9,8 @@ public class HeroesAnimation : MonoBehaviour
     Animator _childrenanimator;
 
     SpriteRenderer _spriteRenderer;
+
+    RangeAutoAttack _rangeAutoAttack;
     // Start is called before the first frame update
     void Start()
     {
@@ -17,11 +19,22 @@ public class HeroesAnimation : MonoBehaviour
 
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        if(_childrenanimator != null){
+        if (_childrenanimator != null)
+        {
 
             Debug.Log("Children Animator Found");
 
         }
+
+        _rangeAutoAttack = GetComponentInChildren<RangeAutoAttack>();
+
+        if (_rangeAutoAttack != null)
+        {
+
+            Debug.Log("Range Auto Attack Found");
+            
+        }
+
         
         
     }
