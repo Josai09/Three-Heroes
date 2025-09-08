@@ -4807,7 +4807,7 @@ GameObject:
   - component: {fileID: 686287352}
   m_Layer: 3
   m_Name: Sprite
-  m_TagString: Untagged
+  m_TagString: Range Attack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10025,7 +10025,7 @@ GameObject:
   - component: {fileID: 1485088819}
   m_Layer: 0
   m_Name: Demon
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

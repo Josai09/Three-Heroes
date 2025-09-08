@@ -8,6 +8,8 @@ TagManager:
   - Heroes
   - Trigger
   - Boss
+  - Effect
+  - Range Attack
   layers:
   - Default
   - TransparentFX
