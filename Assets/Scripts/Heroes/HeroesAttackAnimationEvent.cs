@@ -69,10 +69,11 @@ public class HeroesAttack : MonoBehaviour
 
             //AggroManager.Instance.TestDamageSource(transform.parent.gameObject);
 
+            _stats.AddAggro();
+
             AggroManager.Instance.UpdateTargetByAggro();
 
-            _stats.AddAggro();
-         
+            
         }
     }
 

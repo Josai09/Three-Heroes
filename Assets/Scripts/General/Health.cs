@@ -5,7 +5,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     [SerializeField]
-    int _health;
+    public int _health;
 
     [SerializeField]
     int _skillpoint;

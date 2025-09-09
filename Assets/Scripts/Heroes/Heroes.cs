@@ -276,6 +276,12 @@ public class Heroes : MonoBehaviour
             heroanimationselected.AutoAttackCancel();
 
         }
+        else if (Input.GetKeyDown(KeyCode.K) == true)
+        {
+            
+            heroanimationselected.SkillK();
+            
+        }
 
 
         ////try auto attack based on distance

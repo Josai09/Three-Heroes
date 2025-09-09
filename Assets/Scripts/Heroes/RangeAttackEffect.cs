@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class RangeAttackEffect : MonoBehaviour
 {
@@ -9,22 +10,33 @@ public class RangeAttackEffect : MonoBehaviour
     Vector3 _moveDir;
 
     Boss01 bossScript;
+
+    Health _stat;
     void Start()
     {
 
         Destroy(this.gameObject, 5.0f);
+
         boss = GameObject.FindGameObjectWithTag("Boss");
+
         bossScript = boss.GetComponent<Boss01>();
+
+        _stat = GetComponentInParent<Health>();
 
         if (boss != null)
         {
             Debug.Log("Boss Found");
         }
+
+        if (_stat != null)
+        {
+            Debug.Log("Stat Found");
+        }
         
         if (boss != null)
         {
             _moveDir = (boss.transform.position.x > transform.position.x)
-                ? Vector3.right 
+                ? Vector3.right
                 : Vector3.left;
         }
         else
@@ -43,8 +55,15 @@ public class RangeAttackEffect : MonoBehaviour
     {
         if (other.gameObject.tag == "Boss")
         {
+
+            _stat.AddAggro();
+
+            AggroManager.Instance.UpdateTargetByAggro();
+
             Destroy(gameObject);
+
             bossScript?.BossDamaged();
+
         }
         
     }

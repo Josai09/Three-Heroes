@@ -51,7 +51,7 @@ public class RangeAutoAttack : MonoBehaviour
 
         Vector3 spawnposition = new Vector3(parentposition.x + xOffset, parentposition.y, 0);
 
-        Instantiate(bullet, spawnposition, Quaternion.identity);
+        Instantiate(bullet, spawnposition, Quaternion.identity,transform);
 
 
     }
