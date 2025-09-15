@@ -16,7 +16,7 @@ public class TestIrregularShapeColliderDetector : MonoBehaviour
 
     private ContactFilter2D filtercircle;
 
-    Health _healthscript;
+    Health _stat;
 
     //int _damage = 0;
     void Start()
@@ -92,9 +92,16 @@ public void DetectObjectsInsideAOE()
                         //_damage++;
                         Health health = obj.GetComponent<Health>();
 
-                        if (health != null){
+                        if (health != null && health._invulnarable == false)
+                        {
 
-                        health.Damage();
+                            health.Damage();
+
+                        }
+                        else if (health != null && health._invulnarable == true)
+                        {
+
+                            Debug.Log("Cannot be damaged");
 
                         }
                         
@@ -122,24 +129,31 @@ public void DetectObjectsCircleAOE()
             {
                 GameObject obj = col.gameObject;
 
-                if (!alreadyDamaged.Contains(obj))
-                {
-                    alreadyDamaged.Add(obj);
+                    if (!alreadyDamaged.Contains(obj))
+                    {
+                        alreadyDamaged.Add(obj);
 
-                    Debug.Log(this.gameObject.name + " (Circle) detected: " + obj.name);
+                        Debug.Log(this.gameObject.name + " (Circle) detected: " + obj.name);
 
-                    Health health = obj.GetComponent<Health>();
+                        Health health = obj.GetComponent<Health>();
 
-                    if (health != null){
+                        if (health != null && health._invulnarable == false)
+                        {
 
-                    health.Damage();
+                            health.Damage();
 
-                    }
+                        }
+                        else if (health != null && health._invulnarable)
+                        {
+
+                            Debug.Log("Cannot Be Damaged");
+
+                        }
                     //_damage++;
 
 
-                    // obj.GetComponent<Health>()?.Damage();
-                }
+                        // obj.GetComponent<Health>()?.Damage();
+                    }
             }
         }
     }

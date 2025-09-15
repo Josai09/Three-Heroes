@@ -27,7 +27,7 @@ public class HeroesAttack : MonoBehaviour
             Debug.Log("Handler found");
 
         }
-    
+
 
     }
 
@@ -51,7 +51,7 @@ public class HeroesAttack : MonoBehaviour
 
     public void OnEvent()
     {
-       // Debug.Log("#Attack Event Triggered");
+        // Debug.Log("#Attack Event Triggered");
 
         StartCoroutine(DelayedDamageCheck());
 
@@ -73,14 +73,31 @@ public class HeroesAttack : MonoBehaviour
 
             AggroManager.Instance.UpdateTargetByAggro();
 
-            
+
         }
     }
 
     public void OnDisable()
     {
-    
+
     }
+
+    public void InvulnerableOn()
+    {
+        _stats._invulnarable = true;
+        Debug.Log("Invulnarable " + _stats._invulnarable);
+    }
+
+    public void InvulnerableOff()
+    {
+        Debug.Log("Helaw");
+        
+        _stats._invulnarable = false;
+
+        Debug.Log("Invulnarable " + _stats._invulnarable);
+    }
+
+
 
 
 }

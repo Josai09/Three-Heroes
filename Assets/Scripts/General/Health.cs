@@ -18,6 +18,9 @@ public class Health : MonoBehaviour
     [SerializeField]
     public int _basedaggroperhit;
 
+    [SerializeField]
+    public bool _invulnarable = false;
+
 
 
 
