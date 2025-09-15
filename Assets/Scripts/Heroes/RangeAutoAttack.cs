@@ -27,7 +27,7 @@ public class RangeAutoAttack : MonoBehaviour
     {
         if (boss != null)
         {
-            Debug.Log("Boss Found");
+//            Debug.Log("Boss Found");
         }
 
         if (boss.transform.position.x > this.transform.position.x)
@@ -45,7 +45,7 @@ public class RangeAutoAttack : MonoBehaviour
     public void RangeAttack()
     {
 
-        Debug.Log("Auto Attack Accessed");
+//        Debug.Log("Auto Attack Accessed");
 
         Vector3 parentposition = transform.parent.position;
 

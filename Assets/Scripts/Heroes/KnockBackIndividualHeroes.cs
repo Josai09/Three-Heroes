@@ -33,7 +33,7 @@ public class KnockBackIndividualHeroes : MonoBehaviour
 
         if(_rigidbodyheroes != null){
 
-            Debug.Log("Rigidbodyheroes found");
+//            Debug.Log("Rigidbodyheroes found");
 
 
 

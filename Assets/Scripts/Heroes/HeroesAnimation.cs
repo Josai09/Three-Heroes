@@ -34,7 +34,7 @@ public class HeroesAnimation : MonoBehaviour
 
         if (_specialskill != null)
         {
-            Debug.Log("Special Skill found");
+//            Debug.Log("Special Skill found");
 
             _specialskill.SetActive(false);
 
@@ -43,7 +43,7 @@ public class HeroesAnimation : MonoBehaviour
         if (_childrenanimator != null)
         {
 
-            Debug.Log("Children Animator Found");
+//            Debug.Log("Children Animator Found");
 
         }
 
@@ -52,7 +52,7 @@ public class HeroesAnimation : MonoBehaviour
         if (_rangeAutoAttack != null)
         {
 
-            Debug.Log("Range Auto Attack Found");
+//            Debug.Log("Range Auto Attack Found");
 
         }
 

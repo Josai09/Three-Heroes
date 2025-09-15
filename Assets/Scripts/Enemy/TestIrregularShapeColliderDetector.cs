@@ -133,7 +133,7 @@ public void DetectObjectsCircleAOE()
                     {
                         alreadyDamaged.Add(obj);
 
-                        Debug.Log(this.gameObject.name + " (Circle) detected: " + obj.name);
+//                        Debug.Log(this.gameObject.name + " (Circle) detected: " + obj.name);
 
                         Health health = obj.GetComponent<Health>();
 

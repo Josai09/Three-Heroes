@@ -62,13 +62,13 @@ public class Heroes : MonoBehaviour
         if (_rigidbodyheroesindex != null)
         {
 
-            Debug.Log("Rigidbodyheroes found");
+//            Debug.Log("Rigidbodyheroes found");
 
         }
 
         if(_heroesanimationindex != null){
 
-            Debug.Log("Heroes Animation Found");
+//          Debug.Log("Heroes Animation Found");
 
         }
 
@@ -136,7 +136,7 @@ public class Heroes : MonoBehaviour
 
                 SelectPlayer(currentheroesindex);
 
-                Debug.Log("Individual Mode False");
+//                Debug.Log("Individual Mode False");
 
 
             }
@@ -144,7 +144,7 @@ public class Heroes : MonoBehaviour
 
                 individualmode = true;
 
-                Debug.Log("Individual Mode True");
+//                Debug.Log("Individual Mode True");
 
                 
 

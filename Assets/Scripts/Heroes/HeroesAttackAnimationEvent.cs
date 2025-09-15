@@ -24,7 +24,7 @@ public class HeroesAttack : MonoBehaviour
         if (_stats != null)
         {
 
-            Debug.Log("Handler found");
+            //Debug.Log("Handler found");
 
         }
 
@@ -91,7 +91,7 @@ public class HeroesAttack : MonoBehaviour
     public void InvulnerableOff()
     {
         Debug.Log("Helaw");
-        
+
         _stats._invulnarable = false;
 
         Debug.Log("Invulnarable " + _stats._invulnarable);
