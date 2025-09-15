@@ -2765,6 +2765,7 @@ GameObject:
   - component: {fileID: 297001550}
   - component: {fileID: 297001549}
   - component: {fileID: 297001551}
+  - component: {fileID: 297001552}
   m_Layer: 3
   m_Name: Healing_Circle
   m_TagString: Untagged
@@ -2780,12 +2781,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 297001545}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.001000007, y: -0.144, z: 0}
-  m_LocalScale: {x: 0.02386063, y: 0.02386063, z: 0.02386063}
+  m_LocalRotation: {x: -0, y: -0, z: -0.000000014901158, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.07158187, y: 0.07158187, z: 0.071581885}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 686287348}
+  m_Father: {fileID: 2050038201}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &297001547
 SpriteRenderer:
@@ -2922,6 +2923,19 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0.00000047683716}
   serializedVersion: 2
   m_Radius: 25
+--- !u!114 &297001552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297001545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0171074a0cd58410eb986b571b4d185c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseRadius: 22
 --- !u!1 &331015766
 GameObject:
   m_ObjectHideFlags: 0
@@ -4996,7 +5010,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1174063120}
-  - {fileID: 297001546}
   m_Father: {fileID: 1137943231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &686287349
@@ -6897,6 +6910,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6bb30bb2bd341899b89dabecd22253, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _specialskill: {fileID: 0}
+  _specialskillactivatetime: 0
+  _specialskilldisabletime: 0
 --- !u!114 &1108679521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7548,6 +7564,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6bb30bb2bd341899b89dabecd22253, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _specialskill: {fileID: 1174063119}
+  _specialskillactivatetime: 0.5
+  _specialskilldisabletime: 3
 --- !u!114 &1137943236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7628,7 +7647,8 @@ Transform:
   m_LocalPosition: {x: 0.37233335, y: -0.03766666, z: 0}
   m_LocalScale: {x: 0.3333334, y: 0.3333334, z: 0.6666667}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2050038201}
   m_Father: {fileID: 686287348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 23.646}
 --- !u!50 &1174063121
@@ -10994,6 +11014,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6bb30bb2bd341899b89dabecd22253, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _specialskill: {fileID: 0}
+  _specialskillactivatetime: 0
+  _specialskilldisabletime: 0
 --- !u!114 &1723664409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28899,6 +28922,38 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2050038200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2050038201}
+  m_Layer: 0
+  m_Name: Handler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2050038201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050038200}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.20488858, w: 0.97878534}
+  m_LocalPosition: {x: -1.1484154, y: 0.15459022, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 297001546}
+  m_Father: {fileID: 1174063120}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2074947641
 GameObject:
   m_ObjectHideFlags: 0

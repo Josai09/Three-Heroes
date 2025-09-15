@@ -16,6 +16,8 @@ public class Healing : MonoBehaviour
     void Start()
     {
         
+
+
     }
 
     // Update is called once per frame
@@ -25,7 +27,7 @@ public class Healing : MonoBehaviour
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, worldRadius);
 
-         foreach (var hit in hits)
+        foreach (var hit in hits)
         {
             if (hit.CompareTag("Heroes"))
             {
@@ -47,15 +49,17 @@ public class Healing : MonoBehaviour
 
                         Debug.Log(hit.name + "health = " + _stat._health);
                     }
-                    
-                }
-                
 
-                
+                }
+
+
+
             }
         }
 
 
-        
+
     }
+
+   
 }

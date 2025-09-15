@@ -11,6 +11,17 @@ public class HeroesAnimation : MonoBehaviour
     SpriteRenderer _spriteRenderer;
 
     RangeAutoAttack _rangeAutoAttack;
+
+    [SerializeField]
+    GameObject _specialskill;
+
+    [SerializeField]
+    float _specialskillactivatetime;
+
+    [SerializeField]
+    float _specialskilldisabletime;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -18,6 +29,16 @@ public class HeroesAnimation : MonoBehaviour
         _childrenanimator = GetComponentInChildren<Animator>();
 
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+
+
+        if (_specialskill != null)
+        {
+            Debug.Log("Special Skill found");
+
+            _specialskill.SetActive(false);
+
+        }
 
         if (_childrenanimator != null)
         {
@@ -32,29 +53,32 @@ public class HeroesAnimation : MonoBehaviour
         {
 
             Debug.Log("Range Auto Attack Found");
-            
+
         }
 
-        
-        
+
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
-    public void Move(float move, float side){
+    public void Move(float move, float side)
+    {
 
         _childrenanimator.SetFloat("Move", Math.Abs(move));
 
-        if(side < 0){
+        if (side < 0)
+        {
 
             _spriteRenderer.flipX = true;
 
         }
-        else if(side > 0){
+        else if (side > 0)
+        {
 
             _spriteRenderer.flipX = false;
 
@@ -63,16 +87,32 @@ public class HeroesAnimation : MonoBehaviour
 
     }
 
-    public void SkillJ(){
+    public void SkillJ()
+    {
 
         _childrenanimator.SetTrigger("J");
 
 
     }
 
-    public void SkillK(){
+    public void SkillK()
+    {
+        Debug.Log("hey");
 
         _childrenanimator.SetTrigger("K");
+
+        if (_specialskill != null)
+        {
+            Debug.Log("Skill K true");
+
+            StartCoroutine(EnableandDisable());
+
+            _childrenanimator.SetBool("Blocker", true);
+
+
+        }
+
+
 
 
     }
@@ -82,7 +122,7 @@ public class HeroesAnimation : MonoBehaviour
 
         _childrenanimator.SetTrigger("Once");
     }
-    
+
     public void AutoAttack()
     {
 
@@ -94,7 +134,7 @@ public class HeroesAnimation : MonoBehaviour
     public void AutoAttackCancel()
     {
         _childrenanimator.SetBool("Autoattack", false);
-        
+
     }
 
     public void FlipTrue()
@@ -104,9 +144,26 @@ public class HeroesAnimation : MonoBehaviour
 
     }
 
-    public void FlipFalse(){
+    public void FlipFalse()
+    {
 
         _spriteRenderer.flipX = false;
+
+    }
+
+    IEnumerator EnableandDisable()
+    {
+        yield return new WaitForSeconds(_specialskillactivatetime);
+
+        _specialskill.SetActive(true);
+
+        yield return new WaitForSeconds(_specialskilldisabletime);
+
+        _specialskill.SetActive(false);
+
+        _childrenanimator.SetBool("Blocker", false);
+
+
 
     }
 

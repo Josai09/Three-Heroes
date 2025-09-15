@@ -39,6 +39,7 @@ public class Heroes : MonoBehaviour
 
     private HeroesAnimation animationheroes0;
 
+
     
     // Start is called before the first frame update
     void Start()
@@ -50,6 +51,9 @@ public class Heroes : MonoBehaviour
         animationheroes0 = heroes[0].GetComponent<HeroesAnimation>();
 
         _heroesanimationindex = GetComponentsInChildren<HeroesAnimation>();
+
+
+
 
         //_heroesanimation = GetComponentInChildren<HeroesAnimation>();
 
@@ -278,7 +282,7 @@ public class Heroes : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.K) == true)
         {
-            
+
             heroanimationselected.SkillK();
             
         }
