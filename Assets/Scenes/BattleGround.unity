@@ -4137,6 +4137,8 @@ GameObject:
   - component: {fileID: 424905410}
   - component: {fileID: 424905409}
   - component: {fileID: 424905408}
+  - component: {fileID: 424905412}
+  - component: {fileID: 424905413}
   m_Layer: 6
   m_Name: Hit_Box
   m_TagString: Untagged
@@ -4296,6 +4298,32 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &424905412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424905406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 265edc869bc5343f79f6f86c533e9e6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  knockbackforce: 10
+--- !u!114 &424905413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424905406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cc9ff5c82e024445a6ddc097c9cf576, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  offsetX: -2
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -6975,6 +7003,7 @@ MonoBehaviour:
   _damagedealt: 0
   _aggropoints: 0
   _basedaggroperhit: 1
+  _invulnarable: 0
 --- !u!1 &1117880459
 GameObject:
   m_ObjectHideFlags: 0
@@ -7629,6 +7658,7 @@ MonoBehaviour:
   _damagedealt: 0
   _aggropoints: 0
   _basedaggroperhit: 1
+  _invulnarable: 0
 --- !u!1 &1158173532
 GameObject:
   m_ObjectHideFlags: 0
@@ -10341,7 +10371,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
+  m_LinearDrag: 3
   m_AngularDrag: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
@@ -11142,6 +11172,7 @@ MonoBehaviour:
   _damagedealt: 0
   _aggropoints: 0
   _basedaggroperhit: 7
+  _invulnarable: 0
 --- !u!1 &1732539257
 GameObject:
   m_ObjectHideFlags: 0
@@ -12556,6 +12587,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e90edc01b094a78a2810dce3cd4e5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  filter:
+    useTriggers: 0
+    useLayerMask: 0
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
+  filtercircle:
+    useTriggers: 0
+    useLayerMask: 0
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
 --- !u!1 &1850022673
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,11 @@ public class HeroesAttack : MonoBehaviour
     AggroManager aggroManager;
     Health _stats;
 
+
+    GameObject _boss;
+
+    BoxCollider2D _boxcolliderhitbox;
+
     void Start()
     {
         hitbox = GetComponentInChildren<Hitbox>();
@@ -20,6 +25,11 @@ public class HeroesAttack : MonoBehaviour
         aggroManager = GameObject.Find("Manager").GetComponent<AggroManager>();
 
         _stats = GetComponentInParent<Health>();
+
+        _boss = GameObject.FindGameObjectWithTag("Boss");
+
+        _boxcolliderhitbox = GetComponent<BoxCollider2D>();
+
 
         if (_stats != null)
         {
@@ -49,11 +59,26 @@ public class HeroesAttack : MonoBehaviour
         }
     }*/
 
+    public void Update()
+    {
+        
+    }
+
     public void OnEvent()
     {
         // Debug.Log("#Attack Event Triggered");
 
+
+        if (_boxcolliderhitbox == null)
+        {
+            Debug.Log("Chimi");
+        }
+
+
         StartCoroutine(DelayedDamageCheck());
+
+
+
 
     }
 

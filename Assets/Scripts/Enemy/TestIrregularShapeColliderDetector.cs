@@ -9,11 +9,13 @@ public class TestIrregularShapeColliderDetector : MonoBehaviour
     private HashSet<GameObject> alreadyDamaged = new HashSet<GameObject>();
 
     //private CompositeCollider2D compositeCollider;
-
+    
+    [SerializeField]
     private ContactFilter2D filter;
 
     private CircleCollider2D[] circleColliders;
 
+    [SerializeField]
     private ContactFilter2D filtercircle;
 
     Health _stat;
@@ -21,6 +23,7 @@ public class TestIrregularShapeColliderDetector : MonoBehaviour
     //int _damage = 0;
     void Start()
     {
+        
 
         
     }
@@ -74,6 +77,7 @@ public void DetectObjectsInsideAOE()
         foreach (var composite in compositeColliders)
         {
             Collider2D[] results = new Collider2D[10];
+            
             
             int count = composite.OverlapCollider(filter, results);
 

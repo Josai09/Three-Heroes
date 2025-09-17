@@ -489,20 +489,28 @@ public class Heroes : MonoBehaviour
 
     private void IndividualFlip1(){
 
-        if(heroes[1].transform.position.x > _boss.transform.position.x){
+        if (heroes[1].transform.position.x > _boss.transform.position.x)
+        {
 
-                
+
             animationheroes1.FlipTrue();
-                
+            
+            
+
+
 
         }
-        else if(heroes[1].transform.position.x < _boss.transform.position.x){
-                    
-                //move animation
+        else if (heroes[1].transform.position.x < _boss.transform.position.x)
+        {
+
+            //move animation
 
             animationheroes1.FlipFalse();
 
-    
+            //transform.localScale = new Vector3(1, 1, 1);
+
+
+
         }
 
 
@@ -510,19 +518,27 @@ public class Heroes : MonoBehaviour
 
     private void IndividualFlip2(){
 
-        if(heroes[2].transform.position.x > _boss.transform.position.x){
+        if (heroes[2].transform.position.x > _boss.transform.position.x)
+        {
 
-                
+
             animationheroes2.FlipTrue();
-                
+            
+            //transform.localScale = new Vector3(-1, 1, 1);
+            
+
 
         }
-        else if(heroes[2].transform.position.x < _boss.transform.position.x){
-                    
+        else if (heroes[2].transform.position.x < _boss.transform.position.x)
+        {
+
 
             animationheroes2.FlipFalse();
 
-    
+            //transform.localScale = new Vector3(1, 1, 1);
+
+
+
         }
 
 
@@ -530,20 +546,28 @@ public class Heroes : MonoBehaviour
 
     private void IndividualFLip0(){
 
-        if(heroes[0].transform.position.x > _boss.transform.position.x){
+        if (heroes[0].transform.position.x > _boss.transform.position.x)
+        {
 
-                
+
             animationheroes0.FlipTrue();
-                
+            
+            //transform.localScale = new Vector3(-1, 1, 1);
+            
+
 
         }
-        else if(heroes[0].transform.position.x < _boss.transform.position.x){
-                    
-                //move animation
+        else if (heroes[0].transform.position.x < _boss.transform.position.x)
+        {
+
+            //move animation
 
             animationheroes0.FlipFalse();
 
-    
+            //transform.localScale = new Vector3(1, 1, 1);
+
+
+
         }
 
 

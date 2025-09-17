@@ -22,6 +22,7 @@ public class HeroesAnimation : MonoBehaviour
     float _specialskilldisabletime;
 
 
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,10 +32,9 @@ public class HeroesAnimation : MonoBehaviour
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
 
-
         if (_specialskill != null)
         {
-//            Debug.Log("Special Skill found");
+            //            Debug.Log("Special Skill found");
 
             _specialskill.SetActive(false);
 
@@ -63,6 +63,7 @@ public class HeroesAnimation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
 
     }
 
