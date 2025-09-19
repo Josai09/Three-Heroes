@@ -11,10 +11,11 @@ public class HeroesAttack : MonoBehaviour
     AggroManager aggroManager;
     Health _stats;
 
-
     GameObject _boss;
 
     BoxCollider2D _boxcolliderhitbox;
+
+    Knockback_Hit _knockbackhit;
 
     void Start()
     {
@@ -61,7 +62,7 @@ public class HeroesAttack : MonoBehaviour
 
     public void Update()
     {
-        
+
     }
 
     public void OnEvent()
@@ -76,6 +77,7 @@ public class HeroesAttack : MonoBehaviour
 
 
         StartCoroutine(DelayedDamageCheck());
+
 
 
 
@@ -120,6 +122,29 @@ public class HeroesAttack : MonoBehaviour
         _stats._invulnarable = false;
 
         Debug.Log("Invulnarable " + _stats._invulnarable);
+    }
+
+    public void SpecialSkillKnockback()
+    {
+
+        Debug.Log("GUOL");
+
+        StartCoroutine(DelayedDamageCheck());
+
+        _knockbackhit = GetComponentInChildren<Knockback_Hit>();
+
+        if (_knockbackhit != null)
+        {
+            Debug.Log("Knocback Hit Found");
+        }
+
+        _knockbackhit._specialskillactivation = true;
+
+    }
+
+    public void SpecialSkillKnockbackOff()
+    {
+        _knockbackhit._specialskillactivation = false;
     }
 
 

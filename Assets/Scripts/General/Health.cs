@@ -21,11 +21,20 @@ public class Health : MonoBehaviour
     [SerializeField]
     public bool _invulnarable = false;
 
+    HP _hpui;
+
 
 
 
     public void Start()
     {
+
+        _hpui = GetComponentInChildren<HP>();
+
+        if (_hpui == null)
+        {
+            Debug.Log("HP UI Found");
+        }
 
 
     }
@@ -45,6 +54,15 @@ public class Health : MonoBehaviour
         {
 
             _health--;
+
+            if (_hpui != null)
+            {
+
+                _hpui.UpdateHealth(_health);
+                
+            }
+
+            
 
             Debug.Log(this.gameObject.name + "Damaged, Remaining Health " + _health);
 

@@ -17,6 +17,8 @@ public class Knockback_Hit : MonoBehaviour
 
     Transform _bossposition;
 
+    public bool _specialskillactivation = false;
+
 
     public void Start()
     {
@@ -31,6 +33,8 @@ public class Knockback_Hit : MonoBehaviour
         _rigidbodyboss = GameObject.FindWithTag("Boss").GetComponent<Rigidbody2D>();
 
         _bossposition = GameObject.FindWithTag("Boss").transform;
+
+        Debug.Log("Special Skill Activation" + _specialskillactivation);
 
 
     }
@@ -60,7 +64,7 @@ public class Knockback_Hit : MonoBehaviour
     public void OnTriggerEnter2D(Collider2D other)
     {
 
-        if (other.gameObject.tag == "Boss")
+        if (other.gameObject.tag == "Boss" && _specialskillactivation == true) 
         {
 
             knockback = true;
@@ -68,6 +72,8 @@ public class Knockback_Hit : MonoBehaviour
             Debug.Log("TRUE SOUL");
 
             ApplyKnockBack();
+
+            Debug.Log("Knockback stat " + _specialskillactivation);
         }
 
         

@@ -21,6 +21,8 @@ public class Boss01 : MonoBehaviour
 
     bool _isAttacking = false;
 
+    HP _hpui;
+
     void Start()
     {
         //ngejer musuh (aggro sistem)
@@ -31,6 +33,8 @@ public class Boss01 : MonoBehaviour
         _spriteanimator = GetComponentInChildren<Animator>();
 
         _spriterenderer = GetComponentInChildren<SpriteRenderer>();
+
+        _hpui = GetComponentInChildren<HP>();
 
         if (AggroManager.Instance.target == null)
         {
@@ -302,6 +306,8 @@ public class Boss01 : MonoBehaviour
         if (_bosshealth > 0)
         {
             _bosshealth--;
+
+            _hpui.UpdateHealth(_bosshealth);
 
             Debug.Log("Boss Health " + _bosshealth);
         }
