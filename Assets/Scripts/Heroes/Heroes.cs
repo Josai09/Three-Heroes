@@ -95,10 +95,10 @@ public class Heroes : MonoBehaviour
         IndividualFLip0();
 
         IndividualFlip1();
-        
+
         IndividualFlip2();
         //FLiptoBoss();
-        
+
         IndividualModeChecker();
 
         HeroesSelector();
@@ -106,6 +106,14 @@ public class Heroes : MonoBehaviour
         Movement();
 
         SpreadMechanic();
+
+
+        //penambahanfix20september2024
+        if (individualmode)
+        {
+            IndividualSkillHeroes(currentheroesindex);
+        }
+        //penambahanfix20september2024
 
     }
 
@@ -180,13 +188,14 @@ public class Heroes : MonoBehaviour
                 heroanimationselected.Move(move,side);
 
                 //heroes[i].GetComponentInChildren<SpriteRenderer>().color = Color.white;
-                
+
                 //this if for movement
 
                 //this is for animation when moving
 
                 //this is for skills of the hero
-                IndividualSkillHeroes(currentheroesindex);
+                
+                //Fix20September2025 IndividualSkillHeroes(currentheroesindex);
 
 
                 //this is for selector triangle active
@@ -284,6 +293,8 @@ public class Heroes : MonoBehaviour
         {
 
             heroanimationselected.SkillK();
+
+            heroanimationselected.CooldownSign();
             
         }
 

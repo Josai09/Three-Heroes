@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Boss01 : MonoBehaviour
 {
@@ -57,7 +58,7 @@ public class Boss01 : MonoBehaviour
             }
 
         }
-        
+
         _target = AggroManager.Instance.target;
 
 
@@ -87,7 +88,7 @@ public class Boss01 : MonoBehaviour
 
     public void TargetandMove()
     {
-        if(_target == null) return;
+        if (_target == null) return;
 
         if (_isAttacking)
         {
@@ -95,9 +96,9 @@ public class Boss01 : MonoBehaviour
 
             return;
         }
-        
+
         float distance = Vector3.Distance(_target.transform.position, this.transform.position);
-        
+
         this.gameObject.transform.position = Vector2.MoveTowards(this.gameObject.transform.position, _target.transform.position, _speed * Time.deltaTime);
 
         MoveAnimation(distance);
@@ -109,7 +110,7 @@ public class Boss01 : MonoBehaviour
 
         if (distance > 0)
         {
-            
+
             _spriteanimator.SetBool("Walk", true);
 
             //_isAttacking = false;
@@ -311,6 +312,19 @@ public class Boss01 : MonoBehaviour
 
             Debug.Log("Boss Health " + _bosshealth);
         }
+
+    }
+
+    public void BossPower(GameObject detectedobject)
+    {
+
+        Debug.Log("Object yang didetect" + detectedobject);
+
+        Value skillvalue = detectedobject.GetComponent<Value>();
+
+        Debug.Log("Skill Value " + skillvalue.damage);
+
+        
 
     }
 

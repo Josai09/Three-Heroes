@@ -13,7 +13,7 @@ public class Knockback_Hit : MonoBehaviour
     [SerializeField]
     float knockbackforce = 10f;
 
-    bool knockback = false;
+    //bool knockback = false;
 
     Transform _bossposition;
 
@@ -39,17 +39,6 @@ public class Knockback_Hit : MonoBehaviour
 
     }
 
-    /*    public void FixedUpdate(){
-
-            if(knockback == true){
-
-                _rigidbodyhitbox.velocity = Vector3.zero;
-
-                ApplyKnockBack();
-            }
-
-        }*/
-
     public void Update()
     {
 
@@ -67,7 +56,7 @@ public class Knockback_Hit : MonoBehaviour
         if (other.gameObject.tag == "Boss" && _specialskillactivation == true) 
         {
 
-            knockback = true;
+            //knockback = true;
 
             Debug.Log("TRUE SOUL");
 
@@ -95,7 +84,7 @@ public class Knockback_Hit : MonoBehaviour
 
     private void ResetKnockback(){
 
-        knockback = false;
+        //knockback = false;
 
         Debug.Log("Knockback False");
 

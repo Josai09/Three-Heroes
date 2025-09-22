@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TestIrregularShapeColliderDetector : MonoBehaviour
@@ -19,6 +20,11 @@ public class TestIrregularShapeColliderDetector : MonoBehaviour
     private ContactFilter2D filtercircle;
 
     Health _stat;
+
+    Boss01 _boss1;
+
+
+    
 
     //int _damage = 0;
     void Start()
@@ -78,8 +84,9 @@ public void DetectObjectsInsideAOE()
         {
             Collider2D[] results = new Collider2D[10];
             
-            
             int count = composite.OverlapCollider(filter, results);
+
+            Value value = composite.GetComponent<Value>();
 
             for (int i = 0; i < count; i++)
             {
@@ -96,10 +103,15 @@ public void DetectObjectsInsideAOE()
                         //_damage++;
                         Health health = obj.GetComponent<Health>();
 
+                        _boss1 = transform.root.GetComponent<Boss01>();
+
                         if (health != null && health._invulnarable == false)
                         {
 
-                            health.Damage();
+                            health.DamageAlgorithm(value.damage);
+
+                            Debug.Log("Devalue" + value.damage);
+
 
                         }
                         else if (health != null && health._invulnarable == true)
@@ -108,7 +120,7 @@ public void DetectObjectsInsideAOE()
                             Debug.Log("Cannot be damaged");
 
                         }
-                        
+
                     }
                 }
             }
@@ -128,23 +140,33 @@ public void DetectObjectsCircleAOE()
             List<Collider2D> detectedobjects = new List<Collider2D>();
 
             collider.OverlapCollider(filtercircle, detectedobjects);
+            
+            Value value = collider.GetComponent<Value>();
 
             foreach (Collider2D col in detectedobjects)
-            {
-                GameObject obj = col.gameObject;
+                {
+                    GameObject obj = col.gameObject;
 
                     if (!alreadyDamaged.Contains(obj))
                     {
                         alreadyDamaged.Add(obj);
 
-//                        Debug.Log(this.gameObject.name + " (Circle) detected: " + obj.name);
+                        //Debug.Log(this.gameObject.name + " (Circle) detected: " + obj.name);
 
                         Health health = obj.GetComponent<Health>();
+
+                        _boss1 = transform.root.GetComponent<Boss01>();
 
                         if (health != null && health._invulnarable == false)
                         {
 
-                            health.Damage();
+                            //health.Damage();
+
+                            Debug.Log("Devalue " + value.damage);
+
+                            health.DamageAlgorithm(value.damage);
+
+                            //_boss1.BossPower(collider.gameObject);
 
                         }
                         else if (health != null && health._invulnarable)
@@ -153,12 +175,12 @@ public void DetectObjectsCircleAOE()
                             Debug.Log("Cannot Be Damaged");
 
                         }
-                    //_damage++;
+                        //_damage++;
 
 
                         // obj.GetComponent<Health>()?.Damage();
                     }
-            }
+                }
         }
     }
 }

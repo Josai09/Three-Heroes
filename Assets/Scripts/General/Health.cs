@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Health : MonoBehaviour
 {
@@ -23,7 +24,10 @@ public class Health : MonoBehaviour
 
     HP _hpui;
 
+    public float _healcountercircle = 0f;
 
+    [SerializeField]
+    public int defence;
 
 
     public void Start()
@@ -59,10 +63,10 @@ public class Health : MonoBehaviour
             {
 
                 _hpui.UpdateHealth(_health);
-                
+
             }
 
-            
+
 
             Debug.Log(this.gameObject.name + "Damaged, Remaining Health " + _health);
 
@@ -82,9 +86,38 @@ public class Health : MonoBehaviour
 
         _aggropoints += _basedaggroperhit;
 
-        Debug.Log("Aggropointsnya adalah " + _aggropoints + "dari gameobject " + this.gameObject) ;
+        Debug.Log("Aggropointsnya adalah " + _aggropoints + "dari gameobject " + this.gameObject);
 
+
+
+    }
+
+    public void DamageAlgorithm(int value)
+    {
+        if (_health > 0)
+        {
+
+            float dmg = value * (10f / (10f + defence));
+
+            int _finaldamage = Mathf.Max(1, Mathf.RoundToInt(dmg));
+            
+            _health = _health - _finaldamage;
+            
+
+            if (_hpui != null)
+            {
+
+                _hpui.UpdateHealth(_health);
+
+            }
+
+
+
+            Debug.Log(this.gameObject.name + "Damaged Algorithm, Remaining Health " + _health);
+
+        }
         
+
 
     }
 }

@@ -12,9 +12,15 @@ public class Healing : MonoBehaviour
 
     float counter;
 
+    HP _hpui;
+
+    int _newhealth;
+
 
     void Start()
     {
+
+        //_hpui = GameObject.Find("Canvas_HP_Hero").GetComponentInChildren<HP>();
         
 
 
@@ -35,17 +41,21 @@ public class Healing : MonoBehaviour
 
                 _stat = hit.GetComponent<Health>();
 
+                _hpui = hit.GetComponentInChildren<HP>();
+
                 if (_stat != null)
                 {
                     Debug.Log(hit.name + " Stat Found");
 
-                    counter += Time.deltaTime;
+                    _stat._healcountercircle += Time.deltaTime;
 
-                    if (counter >= 1f)
+                    if (_stat._healcountercircle >= 1f)
                     {
-                        _stat._health += 1;
+                        _newhealth = _stat._health += 1;
 
-                        counter = 0f;
+                        _stat._healcountercircle = 0f;
+
+                        _hpui.UpdateHealth(_newhealth);
 
                         Debug.Log(hit.name + "health = " + _stat._health);
                     }

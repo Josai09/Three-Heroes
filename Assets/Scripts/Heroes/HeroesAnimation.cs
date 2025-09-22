@@ -21,6 +21,15 @@ public class HeroesAnimation : MonoBehaviour
     [SerializeField]
     float _specialskilldisabletime;
 
+    private bool isOnCooldown = false;
+
+    [SerializeField]
+    private float kCooldownTime = 5f;
+
+    [SerializeField]
+    GameObject UI;
+
+    SpriteRenderer _spriterendererui;
 
 
     // Start is called before the first frame update
@@ -30,6 +39,10 @@ public class HeroesAnimation : MonoBehaviour
         _childrenanimator = GetComponentInChildren<Animator>();
 
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        _spriterendererui = UI.GetComponent<SpriteRenderer>();
+
+        
 
 
         if (_specialskill != null)
@@ -98,6 +111,8 @@ public class HeroesAnimation : MonoBehaviour
 
     public void SkillK()
     {
+        if (isOnCooldown) return;
+
         Debug.Log("hey");
 
         _childrenanimator.SetTrigger("K");
@@ -110,12 +125,45 @@ public class HeroesAnimation : MonoBehaviour
 
             _childrenanimator.SetBool("Blocker", true);
 
+            StartCoroutine(KCooldown());
+
+            //StartCoroutine(ReadyFalse());
 
         }
 
 
 
 
+    }
+
+    private IEnumerator KCooldown()
+    {
+        isOnCooldown = true;
+
+        Debug.Log("Cooldown started");
+
+        yield return new WaitForSeconds(kCooldownTime);
+
+        isOnCooldown = false;
+
+        Debug.Log("Cooldown finished, K ready again");
+
+        _spriterendererui.color = new Color32(0x29, 0x86, 0xCC, 0xFF);
+            
+
+        
+    
+    }
+
+    public void CooldownSign()
+    {
+
+        if (isOnCooldown == true)
+        {
+            _spriterendererui.color = new Color32(211,41,15, 255);
+
+        }
+        
     }
 
     public void AttackOnce()
