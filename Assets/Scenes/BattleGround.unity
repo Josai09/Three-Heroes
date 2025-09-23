@@ -505,6 +505,7 @@ GameObject:
   - component: {fileID: 103786081}
   - component: {fileID: 103786085}
   - component: {fileID: 103786084}
+  - component: {fileID: 103786086}
   m_Layer: 7
   m_Name: Circle
   m_TagString: Untagged
@@ -909,6 +910,19 @@ CircleCollider2D:
   m_Offset: {x: 0.42, y: 0}
   serializedVersion: 2
   m_Radius: 0.05
+--- !u!114 &103786086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103786074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &120454038
 GameObject:
   m_ObjectHideFlags: 0
@@ -1022,6 +1036,7 @@ GameObject:
   - component: {fileID: 124357346}
   - component: {fileID: 124357345}
   - component: {fileID: 124357344}
+  - component: {fileID: 124357354}
   m_Layer: 7
   m_Name: Square (7) (45)
   m_TagString: Untagged
@@ -1429,6 +1444,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &124357354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124357342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &135051524
 GameObject:
   m_ObjectHideFlags: 0
@@ -1540,6 +1568,7 @@ GameObject:
   - component: {fileID: 207867013}
   - component: {fileID: 207867019}
   - component: {fileID: 207867018}
+  - component: {fileID: 207867020}
   m_Layer: 7
   m_Name: DonutAOE
   m_TagString: Untagged
@@ -2633,6 +2662,19 @@ CircleCollider2D:
   m_Offset: {x: -1.3308125, y: 0.74532}
   serializedVersion: 2
   m_Radius: 0.41762996
+--- !u!114 &207867020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207866998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &226588941
 GameObject:
   m_ObjectHideFlags: 0
@@ -2644,6 +2686,7 @@ GameObject:
   - component: {fileID: 226588942}
   - component: {fileID: 226588944}
   - component: {fileID: 226588943}
+  - component: {fileID: 226588945}
   m_Layer: 7
   m_Name: Triangle (7)
   m_TagString: Untagged
@@ -2766,6 +2809,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &226588945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226588941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &297001545
 GameObject:
   m_ObjectHideFlags: 0
@@ -3176,6 +3232,7 @@ GameObject:
   - component: {fileID: 355030514}
   - component: {fileID: 355030513}
   - component: {fileID: 355030512}
+  - component: {fileID: 355030525}
   m_Layer: 7
   m_Name: Square (1)
   m_TagString: Untagged
@@ -3828,6 +3885,19 @@ CircleCollider2D:
   m_Offset: {x: 0, y: -0.46}
   serializedVersion: 2
   m_Radius: 0.029719144
+--- !u!114 &355030525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355030504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &395585925
 GameObject:
   m_ObjectHideFlags: 0
@@ -3935,6 +4005,7 @@ GameObject:
   - component: {fileID: 400079769}
   - component: {fileID: 400079768}
   - component: {fileID: 400079767}
+  - component: {fileID: 400079773}
   m_Layer: 7
   m_Name: Square
   m_TagString: Untagged
@@ -4342,6 +4413,19 @@ CircleCollider2D:
   m_Offset: {x: 0, y: -0.05}
   serializedVersion: 2
   m_Radius: 0.06684157
+--- !u!114 &400079773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400079760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &424905406
 GameObject:
   m_ObjectHideFlags: 0
@@ -4817,6 +4901,7 @@ GameObject:
   - component: {fileID: 554456727}
   - component: {fileID: 554456726}
   - component: {fileID: 554456725}
+  - component: {fileID: 554456732}
   m_Layer: 7
   m_Name: Square (3)
   m_TagString: Untagged
@@ -5259,6 +5344,19 @@ CircleCollider2D:
   m_Offset: {x: 0.00000011920929, y: -0.000000059604645}
   serializedVersion: 2
   m_Radius: 0.045927163
+--- !u!114 &554456732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554456717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -5859,6 +5957,7 @@ GameObject:
   - component: {fileID: 793493510}
   - component: {fileID: 793493512}
   - component: {fileID: 793493511}
+  - component: {fileID: 793493513}
   m_Layer: 7
   m_Name: Triangle (9)
   m_TagString: Untagged
@@ -5981,6 +6080,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &793493513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793493509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &804653849
 GameObject:
   m_ObjectHideFlags: 0
@@ -6174,6 +6286,7 @@ MonoBehaviour:
   - {fileID: 1137943233}
   - {fileID: 1108679517}
   _rigidbodyindividual: {fileID: 0}
+  isLocked: 
 --- !u!1 &834678284
 GameObject:
   m_ObjectHideFlags: 0
@@ -6185,6 +6298,7 @@ GameObject:
   - component: {fileID: 834678285}
   - component: {fileID: 834678287}
   - component: {fileID: 834678286}
+  - component: {fileID: 834678288}
   m_Layer: 7
   m_Name: Triangle (1)
   m_TagString: Untagged
@@ -6307,6 +6421,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &834678288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834678284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &835448734
 GameObject:
   m_ObjectHideFlags: 0
@@ -6721,6 +6848,7 @@ GameObject:
   - component: {fileID: 980807805}
   - component: {fileID: 980807807}
   - component: {fileID: 980807806}
+  - component: {fileID: 980807808}
   m_Layer: 7
   m_Name: Triangle (10)
   m_TagString: Untagged
@@ -6843,6 +6971,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &980807808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980807804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &984097664
 GameObject:
   m_ObjectHideFlags: 0
@@ -6854,6 +6995,7 @@ GameObject:
   - component: {fileID: 984097665}
   - component: {fileID: 984097667}
   - component: {fileID: 984097666}
+  - component: {fileID: 984097668}
   m_Layer: 7
   m_Name: Triangle (2)
   m_TagString: Untagged
@@ -6976,6 +7118,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &984097668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984097664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1002186376
 GameObject:
   m_ObjectHideFlags: 0
@@ -7071,6 +7226,7 @@ GameObject:
   - component: {fileID: 1018867704}
   - component: {fileID: 1018867706}
   - component: {fileID: 1018867705}
+  - component: {fileID: 1018867707}
   m_Layer: 7
   m_Name: Triangle (4)
   m_TagString: Untagged
@@ -7193,6 +7349,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1018867707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1018867703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1043523155
 GameObject:
   m_ObjectHideFlags: 0
@@ -7204,6 +7373,7 @@ GameObject:
   - component: {fileID: 1043523156}
   - component: {fileID: 1043523158}
   - component: {fileID: 1043523157}
+  - component: {fileID: 1043523159}
   m_Layer: 7
   m_Name: Circle
   m_TagString: Untagged
@@ -7343,6 +7513,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1043523159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043523155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1067844356
 GameObject:
   m_ObjectHideFlags: 0
@@ -7569,6 +7752,7 @@ GameObject:
   - component: {fileID: 1117880463}
   - component: {fileID: 1117880462}
   - component: {fileID: 1117880461}
+  - component: {fileID: 1117880473}
   m_Layer: 7
   m_Name: Square (5) (45)
   m_TagString: Untagged
@@ -8011,6 +8195,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1117880473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117880459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &1121790246
 GameObject:
   m_ObjectHideFlags: 0
@@ -8601,6 +8798,7 @@ GameObject:
   - component: {fileID: 1181157930}
   - component: {fileID: 1181157932}
   - component: {fileID: 1181157931}
+  - component: {fileID: 1181157933}
   m_Layer: 7
   m_Name: Triangle (3)
   m_TagString: Untagged
@@ -8723,6 +8921,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1181157933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181157929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1205459444
 GameObject:
   m_ObjectHideFlags: 0
@@ -8814,6 +9025,7 @@ GameObject:
   - component: {fileID: 1210829001}
   - component: {fileID: 1210829000}
   - component: {fileID: 1210828999}
+  - component: {fileID: 1210829009}
   m_Layer: 7
   m_Name: Square (2)
   m_TagString: Untagged
@@ -9361,6 +9573,19 @@ CircleCollider2D:
   m_Offset: {x: -0.000000067055225, y: 0.05}
   serializedVersion: 2
   m_Radius: 0.035681006
+--- !u!114 &1210829009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210828991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &1214886527
 GameObject:
   m_ObjectHideFlags: 0
@@ -9475,6 +9700,7 @@ GameObject:
   - component: {fileID: 1264170355}
   - component: {fileID: 1264170354}
   - component: {fileID: 1264170353}
+  - component: {fileID: 1264170365}
   m_Layer: 7
   m_Name: Square (4) (45)
   m_TagString: Untagged
@@ -9917,6 +10143,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1264170365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264170351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &1274194870
 GameObject:
   m_ObjectHideFlags: 0
@@ -9928,6 +10167,7 @@ GameObject:
   - component: {fileID: 1274194871}
   - component: {fileID: 1274194873}
   - component: {fileID: 1274194872}
+  - component: {fileID: 1274194874}
   m_Layer: 7
   m_Name: Triangle (8)
   m_TagString: Untagged
@@ -10050,6 +10290,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1274194874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274194870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1293281849
 GameObject:
   m_ObjectHideFlags: 0
@@ -10176,6 +10429,7 @@ GameObject:
   - component: {fileID: 1325948000}
   - component: {fileID: 1325948002}
   - component: {fileID: 1325948001}
+  - component: {fileID: 1325948003}
   m_Layer: 7
   m_Name: Triangle
   m_TagString: Untagged
@@ -10298,6 +10552,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1325948003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325947999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1381467429
 GameObject:
   m_ObjectHideFlags: 0
@@ -10453,6 +10720,7 @@ GameObject:
   - component: {fileID: 1382340548}
   - component: {fileID: 1382340547}
   - component: {fileID: 1382340546}
+  - component: {fileID: 1382340556}
   m_Layer: 7
   m_Name: Square (6) (45)
   m_TagString: Untagged
@@ -10860,6 +11128,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1382340556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382340544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
 --- !u!1 &1410255954
 GameObject:
   m_ObjectHideFlags: 0
@@ -11744,6 +12025,7 @@ GameObject:
   - component: {fileID: 1657472772}
   - component: {fileID: 1657472774}
   - component: {fileID: 1657472773}
+  - component: {fileID: 1657472775}
   m_Layer: 7
   m_Name: Triangle (5)
   m_TagString: Untagged
@@ -11866,6 +12148,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1657472775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657472771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1666628450
 GameObject:
   m_ObjectHideFlags: 0
@@ -13861,6 +14156,7 @@ GameObject:
   - component: {fileID: 1850022674}
   - component: {fileID: 1850022676}
   - component: {fileID: 1850022675}
+  - component: {fileID: 1850022677}
   m_Layer: 7
   m_Name: Triangle (6)
   m_TagString: Untagged
@@ -13983,6 +14279,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1850022677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850022673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &1861239617
 GameObject:
   m_ObjectHideFlags: 0
@@ -30707,6 +31016,7 @@ GameObject:
   - component: {fileID: 2083449265}
   - component: {fileID: 2083449267}
   - component: {fileID: 2083449266}
+  - component: {fileID: 2083449268}
   m_Layer: 7
   m_Name: Triangle (11)
   m_TagString: Untagged
@@ -30829,6 +31139,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2083449268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2083449264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ec8d9b629214fe593eda890a638a3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 20
 --- !u!1 &2100286561
 GameObject:
   m_ObjectHideFlags: 0

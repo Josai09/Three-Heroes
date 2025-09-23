@@ -12,7 +12,7 @@ public class Health : MonoBehaviour
     int _skillpoint;
     // Start is called before the first frame update
     [SerializeField]
-    int _damagedealt;
+    public int _damagedealt;
 
     public int _aggropoints = 0;
 

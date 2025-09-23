@@ -99,6 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f9e5b1e882ff44e4a986df0aa9a857b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rangedamage: 3
 --- !u!50 &-2735455287129504402
 Rigidbody2D:
   serializedVersion: 4

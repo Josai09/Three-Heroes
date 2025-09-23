@@ -24,6 +24,9 @@ public class Boss01 : MonoBehaviour
 
     HP _hpui;
 
+    [SerializeField]
+    float boss01defence;
+
     void Start()
     {
         //ngejer musuh (aggro sistem)
@@ -153,7 +156,7 @@ public class Boss01 : MonoBehaviour
 
         _isAttacking = true;
 
-        int RandomNumber = 1;
+        int RandomNumber = 3;
         //int RandomNumber = Random.Range(1, 6);
         //int RandomNumber = Random.Range(1,3);
 
@@ -302,11 +305,20 @@ public class Boss01 : MonoBehaviour
 
     }
 
-    public void BossDamaged()
+    public void BossDamaged(float damagefromheroes)
     {
         if (_bosshealth > 0)
         {
-            _bosshealth--;
+
+            float totaldamagetaken = damagefromheroes * (10f / (10f + boss01defence));
+
+            int _finaldamage = Mathf.Max(1, Mathf.RoundToInt(totaldamagetaken));
+
+            Debug.Log("Damage " + damagefromheroes);
+
+            //_bosshealth--;
+
+            _bosshealth = _bosshealth - _finaldamage;
 
             _hpui.UpdateHealth(_bosshealth);
 

@@ -12,6 +12,9 @@ public class RangeAttackEffect : MonoBehaviour
     Boss01 bossScript;
 
     Health _stat;
+
+    [SerializeField]
+    public float rangedamage;
     void Start()
     {
 
@@ -62,7 +65,7 @@ public class RangeAttackEffect : MonoBehaviour
 
             Destroy(gameObject);
 
-            bossScript?.BossDamaged();
+            bossScript?.BossDamaged(rangedamage);
 
         }
         

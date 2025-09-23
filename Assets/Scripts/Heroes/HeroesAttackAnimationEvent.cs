@@ -17,6 +17,8 @@ public class HeroesAttack : MonoBehaviour
 
     Knockback_Hit _knockbackhit;
 
+    Heroes _heroes;
+
     void Start()
     {
         hitbox = GetComponentInChildren<Hitbox>();
@@ -31,6 +33,7 @@ public class HeroesAttack : MonoBehaviour
 
         _boxcolliderhitbox = GetComponent<BoxCollider2D>();
 
+        _heroes = transform.root.GetComponent<Heroes>();
 
         if (_stats != null)
         {
@@ -92,7 +95,7 @@ public class HeroesAttack : MonoBehaviour
 
         if (hitbox.IsBossInside())
         {
-            boss01.BossDamaged();
+            boss01.BossDamaged(_stats._damagedealt);
 
             //AggroManager.Instance.TestDamageSource(transform.parent.gameObject);
 
@@ -112,22 +115,29 @@ public class HeroesAttack : MonoBehaviour
     public void InvulnerableOn()
     {
         _stats._invulnarable = true;
+
         Debug.Log("Invulnarable " + _stats._invulnarable);
+
+        _heroes.isLocked[0] = true;
+
+
     }
 
     public void InvulnerableOff()
     {
-        Debug.Log("Helaw");
+        //Debug.Log("Helaw");
 
         _stats._invulnarable = false;
 
         Debug.Log("Invulnarable " + _stats._invulnarable);
+
+        _heroes.isLocked[0] = false;
     }
 
     public void SpecialSkillKnockback()
     {
 
-        Debug.Log("GUOL");
+        //Debug.Log("GUOL");
 
         StartCoroutine(DelayedDamageCheck());
 

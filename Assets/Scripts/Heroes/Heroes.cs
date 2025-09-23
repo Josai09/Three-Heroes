@@ -39,8 +39,11 @@ public class Heroes : MonoBehaviour
 
     private HeroesAnimation animationheroes0;
 
+    public bool[] isLocked;
 
-    
+
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -52,9 +55,6 @@ public class Heroes : MonoBehaviour
 
         _heroesanimationindex = GetComponentsInChildren<HeroesAnimation>();
 
-
-
-
         //_heroesanimation = GetComponentInChildren<HeroesAnimation>();
 
         autoattackstatarray = new bool[heroes.Length];
@@ -62,15 +62,18 @@ public class Heroes : MonoBehaviour
         if (_rigidbodyheroesindex != null)
         {
 
-//            Debug.Log("Rigidbodyheroes found");
+            //            Debug.Log("Rigidbodyheroes found");
 
         }
 
-        if(_heroesanimationindex != null){
+        if (_heroesanimationindex != null)
+        {
 
-//          Debug.Log("Heroes Animation Found");
+            //          Debug.Log("Heroes Animation Found");
 
         }
+
+        isLocked = new bool[heroes.Length];
 
         /*GameObject currenthero = heroes[0];
 
@@ -404,7 +407,9 @@ public class Heroes : MonoBehaviour
 
     }
 
-    private void MovementIndividual(int selectedheroindex){
+    public void MovementIndividual(int selectedheroindex){
+
+        if (isLocked[selectedheroindex] == true) return;
 
         Rigidbody2D rigidbodycurrenthero = heroes[selectedheroindex].GetComponentInChildren<Rigidbody2D>();
                 
