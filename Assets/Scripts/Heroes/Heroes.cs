@@ -17,6 +17,7 @@ public class Heroes : MonoBehaviour
 
     [SerializeField]
     private InputActionReference movement,attack,spread;
+    
     [SerializeField]
     float _speed;
     [SerializeField]
@@ -41,8 +42,7 @@ public class Heroes : MonoBehaviour
 
     public bool[] isLocked;
 
-
-
+    SelectedUI _selectedUI;
 
     // Start is called before the first frame update
     void Start()
@@ -54,6 +54,8 @@ public class Heroes : MonoBehaviour
         animationheroes0 = heroes[0].GetComponent<HeroesAnimation>();
 
         _heroesanimationindex = GetComponentsInChildren<HeroesAnimation>();
+
+        _selectedUI = GameObject.Find("Canvas_UI").GetComponent<SelectedUI>();
 
         //_heroesanimation = GetComponentInChildren<HeroesAnimation>();
 
@@ -141,23 +143,33 @@ public class Heroes : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.R) == true){
 
-            if(individualmode == true){
+            if (individualmode == true)
+            {
 
                 individualmode = false;
 
                 SelectPlayer(currentheroesindex);
 
-//                Debug.Log("Individual Mode False");
+                _selectedUI.uiObjects[3].SetActive(true);
+
+                _selectedUI.uiObjects[currentheroesindex].SetActive(false);
+
+                //                Debug.Log("Individual Mode False");
 
 
             }
-            else if(individualmode == false){
+            else if (individualmode == false)
+            {
 
                 individualmode = true;
 
-//                Debug.Log("Individual Mode True");
+                _selectedUI.uiObjects[3].SetActive(false);
 
-                
+                _selectedUI.uiObjects[0].SetActive(true);
+
+                //                Debug.Log("Individual Mode True");
+
+
 
             }
 
@@ -225,7 +237,7 @@ public class Heroes : MonoBehaviour
 
                 selector.transform.gameObject.SetActive(false);
 
-                Debug.Log("Masuk");
+                //Debug.Log("Masuk");
 
             }
 
@@ -239,17 +251,31 @@ public class Heroes : MonoBehaviour
 
         if(individualmode == true){
 
-            if(Input.GetKeyDown(KeyCode.Space) == true){
+            if (Input.GetKeyDown(KeyCode.Space) == true)
+            {
 
                 currentheroesindex = currentheroesindex + 1;
+
+                // activate UI object 1, deactivate the rest
+                _selectedUI.ShowOnly(currentheroesindex);
+
+                //_selectedUI.uiObjects[currentheroesindex].SetActive(true);
 
             }
 
         }
 
-        if(currentheroesindex == heroes.Length){
+        if (currentheroesindex == heroes.Length)
+        {
 
             currentheroesindex = 0;
+
+            _selectedUI.ShowOnly(currentheroesindex);
+
+            //_selectedUI.uiObjects[currentheroesindex].SetActive(true);
+
+
+
 
         }
 

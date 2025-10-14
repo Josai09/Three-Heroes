@@ -59,11 +59,13 @@ public class RangeAttackEffect : MonoBehaviour
         if (other.gameObject.tag == "Boss")
         {
 
+            Debug.Log("Ini Penykait apa lagi sih");
+
             _stat.AddAggro();
 
             AggroManager.Instance.UpdateTargetByAggro();
 
-            Destroy(gameObject);
+            Destroy(this.gameObject);
 
             bossScript?.BossDamaged(rangedamage);
 

@@ -8,13 +8,12 @@ public class Boss01 : MonoBehaviour
     // Start is called before the first frame update
 
     GameObject _target;
-    //kalo mw dibalikit semuanyakudu jagi _target update juga diilangin commentnya
 
     [SerializeField]
     float _speed = 1;
 
     [SerializeField]
-    int _bosshealth = 100;
+    int _bosshealth = 1000;
 
     Animator _spriteanimator;
 
@@ -25,7 +24,12 @@ public class Boss01 : MonoBehaviour
     HP _hpui;
 
     [SerializeField]
+    float offset = 5;
+
+    [SerializeField]
     float boss01defence;
+
+    bool _isAttackCoroutineRunning = false;
 
     void Start()
     {
@@ -70,7 +74,8 @@ public class Boss01 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _target = AggroManager.Instance.target;
+
+        Target();
 
         TargetandMove();
 
@@ -78,8 +83,9 @@ public class Boss01 : MonoBehaviour
 
         float distance = Vector3.Distance(_target.transform.position, this.transform.position);
 
+        CheckDistance(distance);
 
-        if (!_isAttacking && distance < 1.5f)
+        if (_isAttacking == true && _isAttackCoroutineRunning == false)
         {
 
             StartCoroutine(AttackRoll());
@@ -89,29 +95,68 @@ public class Boss01 : MonoBehaviour
 
     }
 
+    public void Target()
+    {
+
+        _target = AggroManager.Instance.target;
+
+        
+        
+    }
+
     public void TargetandMove()
     {
-        if (_target == null) return;
 
-        if (_isAttacking)
+        if (_target == null)
+        {
+            Debug.Log("No Target");
+        }
+
+        if (_isAttacking == true)
         {
             _spriteanimator.SetBool("Walk", false);
 
             return;
         }
 
-        float distance = Vector3.Distance(_target.transform.position, this.transform.position);
+        else if (_isAttacking == false)
+        {
 
-        this.gameObject.transform.position = Vector2.MoveTowards(this.gameObject.transform.position, _target.transform.position, _speed * Time.deltaTime);
+            float distancetarget = Vector3.Distance(_target.transform.position, this.transform.position);
 
-        MoveAnimation(distance);
+            AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
+
+            if (stateInfo.IsName("Attack") || stateInfo.IsName("AOE_attack") || stateInfo.IsName("AOE_position") || stateInfo.IsName("AOE_donut") || stateInfo.IsName("Knockbak_attack") && stateInfo.normalizedTime < 1.0f)
+            {
+
+                return;
+
+            }
+
+            else
+            {
+
+                Vector2 stopPos = new Vector2(_target.transform.position.x + offset * Mathf.Sign(transform.position.x - _target.transform.position.x), _target.transform.position.y);
+
+                //move towards that position
+                transform.position = Vector2.MoveTowards(transform.position, stopPos, _speed * Time.deltaTime);
+
+                //Debug.Log("Boss pos: " + transform.position + " Stop pos: " + stopPos);
+
+                MoveAnimation(distancetarget);
+
+            }
+
+        }
 
     }
 
     private void MoveAnimation(float distance)
     {
 
-        if (distance > 0)
+
+        //TESTING TESTING TESTING
+        /*if (distance > 0)
         {
 
             _spriteanimator.SetBool("Walk", true);
@@ -126,10 +171,27 @@ public class Boss01 : MonoBehaviour
 
             //_isAttacking = true;
 
+        }
+        //TESTING TESTING TESTING*/
 
+
+
+        if (distance > offset + 0.05)
+        {
+
+            _spriteanimator.SetBool("Walk", true);
+
+        }
+        else
+        {
+
+            _spriteanimator.SetBool("Walk", false);
 
 
         }
+
+        //Debug.Log($"distanceX={distance}, Walk={_spriteanimator.GetBool("Walk")}, Attacking={_isAttacking}");
+
 
     }
 
@@ -153,156 +215,98 @@ public class Boss01 : MonoBehaviour
 
     IEnumerator AttackRoll()
     {
+        _isAttackCoroutineRunning = true;
 
-        _isAttacking = true;
+        float elapsed = 0f;
 
-        int RandomNumber = 3;
-        //int RandomNumber = Random.Range(1, 6);
-        //int RandomNumber = Random.Range(1,3);
+        Debug.Log("Elapsed " + elapsed);
 
-        Debug.Log("random" + RandomNumber);
+        float phaseTime = 100f;
 
+
+        while (elapsed < phaseTime)
+        {
+            _spriteanimator.SetTrigger("6");
+
+            yield return WaitForAnimation("Attack");
+
+            elapsed += 1;
+
+        }
+
+        yield return new WaitForSeconds(1.0f);
+
+        int RandomNumber = Random.Range(1, 4);
 
         if (RandomNumber == 1)
         {
 
             _spriteanimator.SetTrigger("1");
 
-            //yield return null;
-
-            while (!_spriteanimator.GetCurrentAnimatorStateInfo(0).IsName("AOE_attack"))
-            {
-
-                yield return null;
-            }
-
-            AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            while (stateInfo.normalizedTime < 1.0f)
-            {
-
-                yield return null;
-
-                stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            }
-
-            _isAttacking = false;
-
+            yield return WaitForAnimation("AOE_attack");
 
         }
+
         else if (RandomNumber == 2)
         {
 
             _spriteanimator.SetTrigger("2");
 
-            yield return null;
-
-            while (!_spriteanimator.GetCurrentAnimatorStateInfo(0).IsName("AOE_position"))
-            {
-
-                yield return null;
-
-            }
-
-            AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            while (stateInfo.normalizedTime < 1.0f)
-            {
-
-                yield return null;
-
-                stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            }
-
-            _isAttacking = false;
+            yield return WaitForAnimation("AOE_position");
 
         }
+
         else if (RandomNumber == 3)
         {
 
             _spriteanimator.SetTrigger("3");
 
-            yield return null;
-
-            while (!_spriteanimator.GetCurrentAnimatorStateInfo(0).IsName("AOE_donut"))
-            {
-
-                yield return null;
-
-            }
-
-            AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            while (stateInfo.normalizedTime < 1.0f)
-            {
-
-                yield return null;
-
-                stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-            }
-
-            _isAttacking = false;
+            yield return WaitForAnimation("AOE_donut");
 
         }
+
         else if (RandomNumber == 4)
         {
 
             _spriteanimator.SetTrigger("4");
 
-            yield return null;
-
-            while (!_spriteanimator.GetCurrentAnimatorStateInfo(0).IsName("Knockback_attack"))
-            {
-
-                yield return null;
-            }
-
-            AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            while (stateInfo.normalizedTime < 1.0f)
-            {
-
-                yield return null;
-
-                stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            }
-
-            _isAttacking = false;
-
+            yield return WaitForAnimation("Knockback_attack");
 
         }
-        else if (RandomNumber == 5)
+
+        _isAttackCoroutineRunning = false;
+
+
+    }
+
+    IEnumerator WaitForAnimation(string stateName)
+    {
+        while (!_spriteanimator.GetCurrentAnimatorStateInfo(0).IsName(stateName))
+
+            yield return null;
+
+        AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
+
+        while (stateInfo.normalizedTime < 1f)
         {
-
-            _spriteanimator.SetTrigger("5");
-
             yield return null;
 
-            while (!_spriteanimator.GetCurrentAnimatorStateInfo(0).IsName("StackMarker_attack"))
-            {
-
-                yield return null;
-
-            }
-
-            AnimatorStateInfo stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            while (stateInfo.normalizedTime < 1.0f)
-            {
-
-                yield return null;
-
-                stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
-
-            }
-
-            _isAttacking = false;
+            stateInfo = _spriteanimator.GetCurrentAnimatorStateInfo(0);
 
         }
+        
+    }
 
+    public void CheckDistance(float distance)
+    {
+        if (distance > offset + 0.01)
+        {
+            _isAttacking = false;
+        }
+        else
+        {
+            _isAttacking = true;
+        }
     }
 
     public void BossDamaged(float damagefromheroes)

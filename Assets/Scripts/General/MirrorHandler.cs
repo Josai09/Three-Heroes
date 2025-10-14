@@ -3,6 +3,7 @@ using UnityEngine;
 public class MirrorHandler : MonoBehaviour
 {
     private BoxCollider2D _collider;
+    private Transform _spriteTransform;
 
     [SerializeField]
     GameObject _target;
@@ -14,6 +15,7 @@ public class MirrorHandler : MonoBehaviour
     {
         _collider = GetComponent<BoxCollider2D>();
 
+        _spriteTransform = transform.parent; // parent is Sprite
 
         originalY = _collider.offset.y;
     }
@@ -35,7 +37,7 @@ public class MirrorHandler : MonoBehaviour
     private void UpdateOffset()
     {
 
-    if (_collider == null || this.transform == null) return;
+    if (_collider == null || _spriteTransform == null) return;
 
         // +1 if facing right, -1 if facing left
 

@@ -76,6 +76,8 @@ public class Knockback_Hit : MonoBehaviour
 
         _rigidbodyboss.velocity = Vector2.zero;
 
+        direction = new Vector2(direction.x, 0).normalized;
+
         _rigidbodyboss.AddForce(direction * knockbackforce, ForceMode2D.Impulse);
 
         Invoke(nameof(ResetKnockback), 1f);
