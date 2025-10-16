@@ -18,6 +18,8 @@ public class AggroManager : MonoBehaviour
 
     MirrorHandlerPolygon _mirrorhandlerpolygon;
 
+    private List<GameObject> sortedheroes = new List<GameObject>();
+
     void Awake()
     {
         Instance = this;
@@ -39,7 +41,13 @@ public class AggroManager : MonoBehaviour
 
         }
 
+        Debug.Log("Start Timer");
+
+        StartCoroutine(TimerLoop());
+
     }
+
+    
 
 
     public void TestDamageSource(GameObject source)
@@ -66,7 +74,7 @@ public class AggroManager : MonoBehaviour
 
         if (heroes.Count == 0) return;
 
-        var sortedheroes = heroes.OrderByDescending(h => h.GetComponent<Health>()._aggropoints).ToList();
+        sortedheroes = heroes.OrderByDescending(h => h.GetComponent<Health>()._aggropoints).ToList();
 
         target = sortedheroes[0];
 
@@ -79,21 +87,44 @@ public class AggroManager : MonoBehaviour
 
         }
 
-        int randomIndex = Random.Range(0, 3);
+        int randomIndex = Random.Range(1, 3);
 
         Debug.Log("Randomizer Goes to " + sortedheroes[randomIndex]);
-
-    }
-
-    public void RandomAddedBasedAggroperHit()
-    {
-
         
 
     }
 
-    public void ResetAggro()
+    IEnumerator TimerLoop()
     {
+
+        while (true)
+        {
+
+            int randomrandom = Random.Range(1000, 1001);
+
+            yield return new WaitForSeconds(10.0f);
+
+            //Debug.Log("End Timer + random is " + randomrandom);
+
+            AddAggro();
+            
+        }
+
+
+    }
+
+    public void AddAggro()
+    {
+
+        var hero = sortedheroes[1];
+
+        hero.GetComponent<Health>()._aggropoints += 1000;
+
+        Debug.Log(hero.name + " gained +1000 aggro!");
+
+        UpdateTargetByAggro();
+
+        
 
     } 
 
