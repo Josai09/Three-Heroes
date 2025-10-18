@@ -20,6 +20,12 @@ public class AggroManager : MonoBehaviour
 
     private List<GameObject> sortedheroes = new List<GameObject>();
 
+    [SerializeField]
+    public float _addaggrotimer;
+
+    [SerializeField]
+    public float _resetaggrotimer;
+
     void Awake()
     {
         Instance = this;
@@ -43,12 +49,11 @@ public class AggroManager : MonoBehaviour
 
         Debug.Log("Start Timer");
 
-        StartCoroutine(TimerLoop());
+        StartCoroutine(TimerLoopAddAggro());
+
+        StartCoroutine(TimerLoopResetAggro());
 
     }
-
-    
-
 
     public void TestDamageSource(GameObject source)
     {
@@ -89,40 +94,76 @@ public class AggroManager : MonoBehaviour
 
         int randomIndex = Random.Range(1, 3);
 
-        Debug.Log("Randomizer Goes to " + sortedheroes[randomIndex]);
-        
+
 
     }
 
-    IEnumerator TimerLoop()
+    IEnumerator TimerLoopAddAggro()
     {
 
         while (true)
         {
 
-            int randomrandom = Random.Range(1000, 1001);
-
-            yield return new WaitForSeconds(10.0f);
-
-            //Debug.Log("End Timer + random is " + randomrandom);
+            yield return new WaitForSeconds(_addaggrotimer);
 
             AddAggro();
-            
+
         }
 
 
     }
 
+    IEnumerator TimerLoopResetAggro()
+    {
+          while (true)
+        {
+
+            yield return new WaitForSeconds(_resetaggrotimer);
+
+            //Debug.Log("End Timer + random is " + randomrandom);
+
+            UpdateTargetByAggro();
+
+            Reset();
+
+            
+
+        }
+        
+    }
+
     public void AddAggro()
     {
 
-        var hero = sortedheroes[1];
+        int oneortwo = Random.Range(1, 3);
+
+        var hero = sortedheroes[oneortwo];
 
         hero.GetComponent<Health>()._aggropoints += 1000;
 
         Debug.Log(hero.name + " gained +1000 aggro!");
 
         UpdateTargetByAggro();
+
+
+    }
+
+    public void Reset()
+    {
+
+        /*var hero = sortedheroes[0];
+        var hero1 = sortedheroes[1];
+        var hero2 = sortedheroes[2];
+
+        hero.GetComponent<Health>()._aggropoints = 0;
+        hero1.GetComponent<Health>()._aggropoints = 0;
+        hero2.GetComponent<Health>()._aggropoints = 0;*/
+
+        foreach (var h in sortedheroes)
+
+            h.GetComponent<Health>()._aggropoints = 0;
+
+        Debug.Log("Reset");
 
         
 

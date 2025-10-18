@@ -75,7 +75,7 @@ public class HeroesAttack : MonoBehaviour
 
         if (_boxcolliderhitbox == null)
         {
-            Debug.Log("Chimi");
+        //  Debug.Log("Chimi");
         }
 
 
