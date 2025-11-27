@@ -44,14 +44,18 @@ public class Heroes : MonoBehaviour
 
     SelectedUI _selectedUI;
 
+    [SerializeField]
+    public float _spacing = 1.5f;
+
     // Start is called before the first frame update
     void Start()
     {
+        /*
         animationheroes2 = heroes[2].GetComponent<HeroesAnimation>();
 
         animationheroes1 = heroes[1].GetComponent<HeroesAnimation>();
 
-        animationheroes0 = heroes[0].GetComponent<HeroesAnimation>();
+        animationheroes0 = heroes[0].GetComponent<HeroesAnimation>();*/
 
         _heroesanimationindex = GetComponentsInChildren<HeroesAnimation>();
 
@@ -60,6 +64,16 @@ public class Heroes : MonoBehaviour
         //_heroesanimation = GetComponentInChildren<HeroesAnimation>();
 
         autoattackstatarray = new bool[heroes.Length];
+
+        HeroesAnimation[] animationHeroes = new HeroesAnimation[heroes.Length];
+
+        for (int i = 0; i < heroes.Length; i++)
+        {
+
+            animationHeroes[i] = heroes[i].GetComponent<HeroesAnimation>();
+
+        }
+
 
         if (_rigidbodyheroesindex != null)
         {
@@ -76,6 +90,8 @@ public class Heroes : MonoBehaviour
         }
 
         isLocked = new bool[heroes.Length];
+
+        
 
         /*GameObject currenthero = heroes[0];
 
@@ -110,7 +126,7 @@ public class Heroes : MonoBehaviour
 
         Movement();
 
-        SpreadMechanic();
+        //SpreadMechanic();
 
 
         //penambahanfix20september2024
@@ -191,7 +207,8 @@ public class Heroes : MonoBehaviour
 
                 MovementIndividual(selectedheroindex);
 
-
+                SpreadMechanicDynamic(selectedheroindex);
+                
                 //FliptoBossIndividual(selectedheroindex);
 
                 HeroesAnimation heroanimationselected = heroes[selectedheroindex].GetComponentInChildren<HeroesAnimation>();
@@ -347,8 +364,13 @@ public class Heroes : MonoBehaviour
 
     private void SpreadMechanic(){
 
-        
-        if(heroes[0].transform.position.x < heroes[1].transform.position.x){
+        //heroes0 tank
+        //heroes1 wizard
+        //heroes2 DPS
+
+
+        if (heroes[0].transform.position.x < heroes[1].transform.position.x)
+        {
 
             //heroes0 is on the left
 
@@ -356,7 +378,8 @@ public class Heroes : MonoBehaviour
 
 
         }
-        else if(heroes[0].transform.position.x > heroes[1].transform.position.x){
+        else if (heroes[0].transform.position.x > heroes[1].transform.position.x)
+        {
 
             fliphero0 = -1;
 
@@ -375,41 +398,96 @@ public class Heroes : MonoBehaviour
             fliphero2 = -1;
 
         }
+        
+        //heroes0 tank
+        //heroes1 wizard
+        //heroes2 DPS
 
-    if(Input.GetKey(KeyCode.E) == true){
+    if (Input.GetKey(KeyCode.E) == true)
+        {
 
 
-            heroes[2].transform.position =  Vector2.MoveTowards(heroes[2].transform.position,positions[1].transform.position,_speed * Time.deltaTime);
+            heroes[2].transform.position = Vector2.MoveTowards(heroes[2].transform.position, positions[1].transform.position, _speed * Time.deltaTime);
 
-            heroes[0].transform.position =  Vector2.MoveTowards(heroes[0].transform.position,positions[0].transform.position,_speed * Time.deltaTime);
+            heroes[0].transform.position = Vector2.MoveTowards(heroes[0].transform.position, positions[0].transform.position, _speed * Time.deltaTime);
 
-            animationheroes0.Move(1,fliphero0);
+            animationheroes0.Move(1, fliphero0);
 
-            animationheroes2.Move(1,fliphero2);
+            animationheroes2.Move(1, fliphero2);
 
         }
 
-    else if (Input.GetKey(KeyCode.Q) == true){
+        else if (Input.GetKey(KeyCode.Q) == true)
+        {
 
-            float directionX0 = heroes[0].transform.position.x > heroes[1].transform.position.x ? 1f:-1f;
+            float directionX0 = heroes[0].transform.position.x > heroes[1].transform.position.x ? 1f : -1f;
 
-            float directionX2 = heroes[2].transform.position.x > heroes[1].transform.position.x ? 1f:-1f;
-            
-            heroes[0].transform.position += new Vector3(directionX0 *_speed* Time.deltaTime,0,0);
-            
-            heroes[2].transform.position += new Vector3(directionX2 *_speed* Time.deltaTime,0,0);
+            float directionX2 = heroes[2].transform.position.x > heroes[1].transform.position.x ? 1f : -1f;
 
-            animationheroes0.Move(1,-fliphero0);
+            heroes[0].transform.position += new Vector3(directionX0 * _speed * Time.deltaTime, 0, 0);
 
-            animationheroes2.Move(1,-fliphero2); 
+            heroes[2].transform.position += new Vector3(directionX2 * _speed * Time.deltaTime, 0, 0);
+
+            animationheroes0.Move(1, -fliphero0);
+
+            animationheroes2.Move(1, -fliphero2);
 
         }
 
     }
 
-    private void MovementGroup(){
+    private void SpreadMechanicDynamic(int selected)
+    {
 
-        foreach(Rigidbody2D _rigidbodyheroes in _rigidbodyheroesindex){
+        if (Input.GetKey(KeyCode.Q))
+        {
+            for (int i = 0; i < heroes.Length; i++)
+
+            {
+
+                if (i == selected) continue;
+
+                if (heroes[i].transform.position.x < heroes[selected].transform.position.x)
+                {
+
+                    
+                }
+
+                float directionX = heroes[i].transform.position.x > heroes[selected].transform.position.x ? 1f : -1f;
+
+                heroes[i].transform.position += new Vector3(directionX * _speed * Time.deltaTime, 0f, 0f);
+
+                //_heroesanimationindex[i].Move(1, -fliphero[i]);
+
+            }
+        }
+
+        else if (Input.GetKey(KeyCode.E))
+
+        {
+            
+            for (int i = 0; i < heroes.Length; i++)
+
+            {
+                if (i == selected) continue;
+
+                int offsetIndex = i - selected;
+
+                Vector2 targetPos = (Vector2)heroes[selected].transform.position + Vector2.right * (offsetIndex * _spacing);
+
+                heroes[i].transform.position = Vector2.MoveTowards(heroes[i].transform.position, targetPos, _speed * Time.deltaTime);
+
+                // example: animationheroes[i].Move(1, fliphero[i]);
+            }
+
+        }
+    }
+
+    private void MovementGroup()
+    {
+
+        foreach (Rigidbody2D _rigidbodyheroes in _rigidbodyheroesindex)
+        {
 
             movementinput = movement.action.ReadValue<Vector2>();
 
@@ -419,15 +497,16 @@ public class Heroes : MonoBehaviour
 
             float side = movementinput.x;
 
-            foreach(HeroesAnimation _heroesanimation in _heroesanimationindex){
-                    
+            foreach (HeroesAnimation _heroesanimation in _heroesanimationindex)
+            {
+
                 //move animation
 
-                _heroesanimation.Move(move,side);
+                _heroesanimation.Move(move, side);
 
             }
-            
-                //_heroesanimation.Move(move);
+
+            //_heroesanimation.Move(move);
 
         }
 
